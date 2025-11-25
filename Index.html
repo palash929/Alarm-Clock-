@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm SETClock</title>
+    <style>
+        *{
+            margin: 0%;
+            padding: 0%;
+        }
+        body{
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container{
+            width: 500px;
+            height: 380px;
+            padding: 10px;
+            box-shadow: 0 0 50px 5px white;
+            color: white;
+            display: flex;
+            align-items: center;
+            border-radius: 20px;
+            flex-direction: column;
+        }
+        .clock-container{
+            background-color: rgba(102,98,98);
+            width: 60%;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        input{
+            width: 63%;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+        }
+        label{
+            font-weight: bold;
+            font-size: 20px;
+            margin: 10px;
+        }
+        .buttons{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        button{
+            width: 30%;
+            padding: 15px;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="container">
+        <h1 style="font-size: 40px;">Alarm Clock<i class="bi bi-alarm"></i></h1>
+
+        <div class="clock-container">
+            <h1 id="clock" style="font-size: 45px;">00:00:00</h1>
+        </div>
+
+        <label for="">AlarmTime</label>
+        <input type="time" name="" id="alarmTime">
+
+        <p id="output" style="margin-top: 20px;">Please select timer to display</p>
+
+        <div class="buttons">
+            <button onclick="setAlarm()">Set Alarm</button>
+            <button onclick="stopAlarm()">Stop Alarm</button>
+        </div>
+
+        <audio id="audio" src="/audio/wind-up-clock-alarm-bell-64219.mp3"></audio>
+    </div>
+    <script>
+        const clock = document.getElementById("clock");
+        const alarm = document.getElementById("alarmTime");
+        const output = document.getElementById("output");
+        const audio = document.getElementById("audio");
+
+        function UpdateClock(){
+            const d = new Date();
+            const hours = d.getHours().toString().padStart(2,0);
+            const minutes = d.getMinutes().toString().padStart(2,0);
+            const seconds = d.getSeconds().toString().padStart(2,0);
+            clock.textContent = `${hours}:${minutes}:${seconds}`;
+
+            if(`${hours}:${minutes}`===alarmTime){
+                output.innerHTML = `<h2>Alarm is Ringing..<span class = "bi bi-alarm"></span></h2>`;
+                audio.play();
+            }
+        }
+        setInterval(UpdateClock);
+
+        let alarmTime;
+
+        function setAlarm(){
+            alarmTime = alarm.value;
+            if(alarmTime){
+                output.textContent = `Alarm is set for ${alarmTime}`
+            }
+        }
+
+        function stopAlarm(){
+            output.innerHTML = `<h2>Alarm is Stopped..<span class = "bi bi-alarm"></span></h2>`;
+            audio.pause();
+            alarmTime = null;
+        }
+    </script>
+</body>
+</html>
